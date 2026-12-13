@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Buy Now | Rockstar Rebel</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body onload="initializeBuyPage()">
+	<div class="topbar">
+		<a class="brand" href="Home.html">ROCKSTAR <span>REBEL</span></a>
+		<ul class="menu">
+			<li><a href="Home.html">Home</a></li>
+			<li><a href="COLLECTIONS.html">Collections</a></li>
+			<li><a href="NewDrop.html">New Drop</a></li>
+			<li><a href="About.html">About</a></li>
+		</ul>
+		<a class="shop-link" href="COLLECTIONS.html">Back to collection</a>
+	</div>
+	<main class="buy-page">
+		<p class="small-title">Rockstar Rebel checkout</p>
+		<h1>YOUR<br><span>PICK.</span></h1>
+		<section class="buy-summary" aria-label="Selected product">
+			<p>Selected T-shirt: <strong id="selected-product">Loading...</strong></p>
+			<p class="buy-notice">This demo form does not process payments or save order details.</p>
+			<button class="button dark-button" type="button" onclick="showCheckoutHelp()">Order help</button>
+			<button class="button" type="button" onclick="addGiftNote()">Add a gift note</button>
+			<p id="gift-note" role="status" aria-live="polite"></p>
+		</section>
+		<form class="signup-form" id="checkout-form" onsubmit="submitOrder(event)">
+			<label for="customer-name">Your name</label>
+			<input id="customer-name" name="name" type="text" required onfocus="showNameHelp()">
+			<small id="name-help"></small>
+			<label for="customer-email">Email address</label>
+			<input id="customer-email" name="email" type="email" required>
+			<label for="shirt-size">T-shirt size</label>
+			<select id="shirt-size" name="size" required onchange="updateSize()">
+				<option value="">Choose a size</option>
+				<option value="XS">XS</option>
+				<option value="S">S</option>
+				<option value="M">M</option>
+				<option value="L">L</option>
+				<option value="XL">XL</option>
+			</select>
+			<p id="size-preview" aria-live="polite">Select a size to continue.</p>
+			<button class="button" type="submit">Place demo order</button>
+		</form>
+		<p id="checkout-message" role="status" aria-live="polite"></p>
+	</main>
+	<div class="footer">
+		<a class="brand" href="Home.html">ROCKSTAR <span>REBEL</span></a>
+		<p>Wear your own rules.</p>
+		<a href="COLLECTIONS.html">Collections</a>
+		<a href="About.html">About us</a>
+	</div>
+	<script>
+		let selectedProduct = "";
+
+		function initializeBuyPage() {
+			const params = new URLSearchParams(window.location.search);
+			selectedProduct = params.get("product") || "No product selected";
+			document.getElementById("selected-product").textContent = selectedProduct;
+		}
+
+		function showCheckoutHelp() {
+			alert("Order information will be sent to your E-mail.");
+		}
+
+		function addGiftNote() {
+			const note = prompt("Add a short gift note (optional):");
+			if (note !== null && note.trim()) {
+				document.getElementById("gift-note").textContent = "Gift note: " + note.trim();
+			}
+		}
+
+		function showNameHelp() {
+			document.getElementById("name-help").textContent = "Enter the name for this demo order.";
+		}
+
+		function updateSize() {
+			const size = document.getElementById("shirt-size").value;
+			document.getElementById("size-preview").textContent = size
+				? "Selected size: " + size
+				: "Select a size to continue.";
+		}
+
+		function submitOrder(event) {
+			event.preventDefault();
+			const customerName = document.getElementById("customer-name").value.trim();
+			if (!selectedProduct || selectedProduct === "No product selected") {
+				alert("Please choose a product from the collection first.");
+				return;
+			}
+
+			document.getElementById("checkout-message").textContent =
+				"Thanks, " + customerName + ". Your  order for " + selectedProduct + " is ready.";
+			alert(" Order prepared. We will contact you soon.");
+		}
+	</script>
+</body>
+</html>
+

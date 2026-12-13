@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Rockstar Rebel
+    </title><link rel="stylesheet" href="style.css"></head>
+<body onload="showPageReady()">
+    <div class="topbar">
+    <a class="brand" href="Home.html">ROCKSTAR 
+    <span>REBEL</span></a>
+    <ul class="menu">
+        <li><a href="Home.html">Home</a>
+        </li><li><a href="COLLECTIONS.html">Collection</a>
+        </li><li><a href="NewDrop.html">New Drop</a>
+        </li><li><a href="About.html">About</a>
+        </li></ul><a class="shop-link" href="COLLECTIONS.html">Shop now ↗</a>
+    </div>
+    <div class="about-hero"><div>
+    <p class="small-title">Who we are / Rockstar Rebel</p>
+    <h1>NOT MADE<br>TO <span>BLEND IN</span></h1>
+    <p>For anyone who's ever felt a little too loud, a little too different, or exactly themselves.</p>
+</div>
+    <img src="assignment pics/Rockstar Rebel Clothing Logo.png" alt="Rockstar Rebel streetwear style"></div>
+    <div class="story">
+        <p class="small-title">Our point of view</p>
+        <h2>YOUR STYLE<br>YOUR RULES</h2><div>
+        <p>Rockstar Rebel started with one idea: what you wear should feel like you, not somebody else's idea of who you should be.</p>
+        <p>We make everyday T-shirts with bold graphics, easy fits, and independent spirit. Wear them your way. Make your own noise.</p>
+        <a class="text-link" href="COLLECTIONS.html">FIND YOUR TEE ↗</a></div>
+    </div>
+    <section class="signup" aria-labelledby="signup-title">
+        <p class="small-title">Keep in touch</p>
+        <h2 id="signup-title">JOIN THE REBELS</h2>
+        <p id="page-status" aria-live="polite"></p>
+        <div class="signup-buttons">
+            <button class="button" type="button" onclick="showAlert()">Say hello</button>
+            <button class="button dark-button" type="button" onclick="askStyle()">Pick your style</button>
+        </div>
+        <p id="style-result" aria-live="polite"></p>
+        <form class="signup-form" onsubmit="submitSignup(event)">
+            <label for="signup-name">Your name</label>
+            <input id="signup-name" name="name" type="text" required onfocus="showNameHelp()">
+            <small id="name-help"> </small>
+            <label for="signup-email">Email address</label>
+            <input id="signup-email" name="email" type="email" required>
+            <label for="style-choice">What are you into?</label>
+            <select id="style-choice" name="style" onchange="updateStyle()">
+                <option value="bold graphic tees">Bold graphic tees</option>
+                <option value="oversized fits">Oversized fits</option>
+                <option value="the latest drops">The latest drops</option>
+            </select>
+            <p id="style-preview" aria-live="polite">We'll send you updates about bold graphic tees.</p>
+            <button class="button" type="submit">Join the list</button>
+        </form>
+        <p id="signup-message" role="status" aria-live="polite"></p>
+    </section>
+    <div class="footer">
+        <a class="brand" href="Home.html">ROCKSTAR  <span>REBEL</span></a>
+        <p>Wear your own rules</p><a href="COLLECTIONS.html">Collection</a><a href="NewDrop.html">New drop</a></div>
+    <script>
+        function showPageReady() {
+            document.getElementById("page-status").textContent = "The page is ready. Make some noise.";
+        }
+
+        function showAlert() {
+            alert("Thanks for stopping by Rockstar Rebel!");
+        }
+
+        function askStyle() {
+            const style = prompt("What style makes you feel most like yourself?");
+            if (style && style.trim()) {
+                document.getElementById("style-result").textContent = "Your style: " + style.trim();
+            }
+        }
+
+        function showNameHelp() {
+            document.getElementById("name-help").textContent = "Tell us what to call you.";
+        }
+
+        function updateStyle() {
+            const style = document.getElementById("style-choice").value;
+            document.getElementById("style-preview").textContent = "We'll send you updates about " + style + ".";
+        }
+
+        function submitSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById("signup-name").value.trim();
+            document.getElementById("signup-message").textContent = "Thanks, " + name + "! You're on the list.";
+            event.target.reset();
+            updateStyle();
+        }
+    </script>
+</body>
+</html>
